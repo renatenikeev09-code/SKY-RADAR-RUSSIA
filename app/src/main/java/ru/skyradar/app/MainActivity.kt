@@ -87,7 +87,7 @@ private fun SkyRadarApp() {
                 alerts = withContext(Dispatchers.IO) {
                     val expiry = URLEncoder.encode(Instant.now().toString(), StandardCharsets.UTF_8.name())
                     val endpoint = BuildConfig.SUPABASE_URL.trimEnd('/') +
-                        "/rest/v1/alerts?select=id,region_name,title,details,level,source_name,published_at,expires_at,is_official" +
+                        "/rest/v1/civilian_alerts?select=id,region_code,region_name,title,details,status,source_name,published_at,expires_at,is_official" +
                         "&is_official=eq.true&expires_at=gt.$expiry&order=published_at.desc&limit=50"
                     val connection = (URL(endpoint).openConnection() as HttpURLConnection).apply {
                         requestMethod = "GET"
@@ -108,7 +108,7 @@ private fun SkyRadarApp() {
                                     item.optString("region_name", "Регион не указан"),
                                     item.optString("title", "Официальное предупреждение"),
                                     item.optString("details"),
-                                    item.optString("level", "warning"),
+                                    item.optString("status", "info"),
                                     item.optString("source_name", "Официальный источник"),
                                     item.optString("published_at")
                                 ))
@@ -175,7 +175,7 @@ private fun MapScreen(alerts: List<RegionalAlert>, configured: Boolean, error: S
             Spacer(Modifier.height(8.dp))
             Text("Официальные сообщения о гражданской безопасности", color = Muted, fontSize = 12.sp)
             Spacer(Modifier.height(18.dp))
-            RegionalMap(active)
+            RegionalMap(active) { onAlerts() }
             Spacer(Modifier.height(14.dp))
             StatusCard(configured, error, active, loading, onRefresh)
             Spacer(Modifier.height(18.dp))
@@ -192,10 +192,10 @@ private fun MapScreen(alerts: List<RegionalAlert>, configured: Boolean, error: S
 }
 
 @Composable
-private fun RegionalMap(active: Int) {
+private fun RegionalMap(active: Int, onClick: () -> Unit) {
     Column(Modifier.fillMaxWidth().height(265.dp).clip(RoundedCornerShape(24.dp))
         .background(Brush.linearGradient(listOf(Color(0xFF17212B), Color(0xFF0D131D), Color(0xFF101722))))
-        .border(1.dp, Line, RoundedCornerShape(24.dp))) {
+        .border(1.dp, Line, RoundedCornerShape(24.dp)).clickable { onClick() }) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 13.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Column {
                 Text("КАРТА ПРЕДУПРЕЖДЕНИЙ", color = White, fontSize = 9.sp, fontWeight = FontWeight.Bold, letterSpacing = 1.sp)
