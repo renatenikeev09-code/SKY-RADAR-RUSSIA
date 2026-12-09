@@ -97,7 +97,7 @@ private fun SkyRadarApp() {
                         setRequestProperty("Accept", "application/json")
                     }
                     try {
-                        if (connection.responseCode !in 200..299) error("Источник временно недоступен")
+                        if (connection.responseCode !in 200..299) throw IllegalStateException("Источник временно недоступен")
                         val json = JSONArray(connection.inputStream.bufferedReader().use { it.readText() })
                         buildList {
                             for (i in 0 until json.length()) {
