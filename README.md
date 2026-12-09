@@ -21,6 +21,6 @@ APK: `app/build/outputs/apk/debug/app-debug.apk`.
 GitHub Actions builds on every push to `main` and by manual workflow dispatch. The installable debug APK is published as the workflow artifact `SKY-RADAR-RUSSIA-debug-apk`.
 
 ## Optional Supabase connection
-Review and apply `supabase/schema.sql`, then add repository Actions secrets `SUPABASE_URL` and `SUPABASE_ANON_KEY`. Re-run the workflow after configuring them.
+The app is connected to the existing Supabase project using its public publishable key. The Android app reads only `public.civilian_alerts`; RLS allows read-only access to official, unexpired notices. The key is designed for public client apps and is not a secret.
 
-Only the public anon key may be used in a client app. Never place a Supabase `service_role` key in the APK or repository. Without a verified source configured, the app displays **Нет свежих данных**.
+Only the public anon key may be used in a client app. Never place a Supabase `service_role` key in the APK or repository. The database table is currently empty. Until an authorized operator inserts verified official notices, the app displays **Нет свежих данных**. No live government feed has been connected yet.
