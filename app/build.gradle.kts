@@ -3,8 +3,8 @@ plugins {
     id("org.jetbrains.kotlin.android")
     id("org.jetbrains.kotlin.plugin.compose")
 }
-val supabaseUrl = providers.gradleProperty("SUPABASE_URL").orElse("").get()
-val supabaseAnonKey = providers.gradleProperty("SUPABASE_ANON_KEY").orElse("").get()
+val supabaseUrl = providers.gradleProperty("SUPABASE_URL").orElse("https://hpxjnzdhybdqjqwmmcmn.supabase.co").get()
+val supabaseAnonKey = providers.gradleProperty("SUPABASE_ANON_KEY").orElse("sb_publishable_fSdbBIkTcrN3ri0rxI_XsQ_bdgERvYm").get()
 android {
     namespace = "ru.skyradar.app"
     compileSdk = 35
