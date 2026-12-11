@@ -17,6 +17,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.Button
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
 import java.text.SimpleDateFormat
@@ -77,11 +78,17 @@ class MainActivity : Activity() {
     }
 
     private fun buildUi() {
-        val root = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(22), dp(18), dp(22), dp(14))
+        val scroll = ScrollView(this).apply {
+            isFillViewport = true
+            clipToPadding = false
             setBackgroundColor(bg)
         }
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(22), dp(18), dp(22), dp(20))
+            setBackgroundColor(bg)
+        }
+        scroll.addView(root)
         val header = LinearLayout(this).apply { orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL }
         val brand = TextView(this).apply {
             text = "SOUND\nMETER"; setTextColor(Color.WHITE); textSize = 17f
@@ -110,9 +117,12 @@ class MainActivity : Activity() {
             setPadding(dp(14), dp(14), dp(14), dp(10)); setBackgroundColor(panel)
         }
         meter = MeterView(this)
-        meterCard.addView(meter, LinearLayout.LayoutParams(-1, dp(260)))
+        meterCard.addView(meter, LinearLayout.LayoutParams(-1, dp(220)))
         valueText = TextView(this).apply {
-            text = "--.-"; setTextColor(Color.WHITE); textSize = 56f
+            text = "--.-"; setTextColor(Color.WHITE); textSize = 48f
+            includeFontPadding = false
+            minHeight = dp(68)
+            setPadding(0, dp(5), 0, dp(8))
             typeface = android.graphics.Typeface.create("sans-serif", android.graphics.Typeface.BOLD)
             gravity = Gravity.CENTER
         }
@@ -127,7 +137,7 @@ class MainActivity : Activity() {
             setPadding(dp(8), dp(8), dp(8), dp(8))
         }
         meterCard.addView(captionText)
-        root.addView(meterCard, LinearLayout.LayoutParams(-1, 0, 1f).apply { topMargin = dp(18) })
+        root.addView(meterCard, LinearLayout.LayoutParams(-1, -2).apply { topMargin = dp(18) })
 
         val stats = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; setPadding(0, dp(14), 0, dp(14))
@@ -159,7 +169,7 @@ class MainActivity : Activity() {
             setTextColor(Color.rgb(103, 116, 106)); textSize = 10f
             gravity = Gravity.CENTER; setPadding(0, dp(12), 0, 0)
         })
-        setContentView(root)
+        setContentView(scroll)
     }
 
     private fun statBlock(label: String, initial: String): TextView = TextView(this).apply {
